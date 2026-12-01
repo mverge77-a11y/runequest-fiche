@@ -818,6 +818,7 @@
           { name: 'Vénération (Ernalda)', cat: 'Magie', base: 5, pts: 55, exp: false },
           { name: 'Méditation', cat: 'Magie', base: 0, pts: 25, exp: false },
           { name: 'Observation', cat: 'Perception', base: 25, pts: 0, exp: false },
+          { name: 'Empathie', cat: 'Perception', base: 25, pts: 0, exp: true },
           { name: 'Hache de bataille', cat: 'Mêlée', base: 10, pts: 35, exp: false },
           { name: 'Dague', cat: 'Mêlée', base: 15, pts: 10, exp: false },
           { name: 'Arc composite', cat: 'Distance', base: 5, pts: 30, exp: true }
@@ -891,6 +892,13 @@
         } catch (e) {}
       }
       if (!characters || !characters.length) characters = JSON.parse(JSON.stringify(PRESETS));
+      const y = characters.find(c => c.id === 'yanioth');
+      if (y && Array.isArray(y.skills) && !y.skills.some(s => s.name === 'Empathie')) {
+        y.skills.push({ name: 'Empathie', cat: 'Perception', base: 25, pts: 0, exp: true });
+        const arc = y.skills.find(s => s.name === 'Arc composite');
+        if (arc) arc.exp = true;
+        saveState();
+      }
       if (!currentCharId || !characters.find(c => c.id === currentCharId)) currentCharId = 'yanioth';
       if (!characters.find(c => c.id === currentCharId)) currentCharId = characters[0].id;
     }
