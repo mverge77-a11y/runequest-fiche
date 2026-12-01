@@ -361,6 +361,59 @@
         </div>
       </div>
 
+      <!-- INSPIRATION PAR UNE RUNE & RÉSUMÉ DES RUNES -->
+      <section class="rq-card p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg font-bold">Inspiration par une Rune</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Réussite : <strong>+20 %</strong> • Spéciale : <strong>+30 %</strong> • Critique : <strong>+50 %</strong> (non cumulable, 1 tentative par situation)</p>
+          </div>
+          <div id="rune-insp-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--background)] flex items-center gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <label class="md:col-span-4 flex flex-col gap-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Rune utilisée</span>
+            <select id="rune-insp-select" class="rq-input text-sm" onchange="updateRuneInspSelection()"></select>
+          </label>
+          <label class="md:col-span-5 flex flex-col gap-1">
+            <span class="text-xs text-[var(--muted-foreground)]">Compétence / Aptitude visée (optionnel)</span>
+            <input id="rune-insp-target" type="text" class="rq-input text-sm" placeholder="ex. Baratin, Premiers Soins, Chant..." />
+          </label>
+          <div class="md:col-span-3 flex gap-2">
+            <button onclick="rollRuneInspiration()" class="rq-btn rq-btn-primary w-full">🎲 Tenter l'Inspiration</button>
+          </div>
+        </div>
+        <div id="rune-insp-hint" class="text-xs text-[var(--muted-foreground)] p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></div>
+
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+          <summary class="px-3.5 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between hover:opacity-90">
+            <span>📜 Résumé des Runes (Tableau de référence)</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-normal">17 Runes • Cliquer pour afficher</span>
+          </summary>
+          <div class="p-3 border-t border-[var(--border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input id="rune-ref-search" type="text" class="rq-input text-xs w-full sm:w-64" placeholder="Rechercher une rune, compétence, divinité..." oninput="renderRuneSummaryTable()" />
+              <span class="text-xs text-[var(--muted-foreground)]">Élément (hors combat/sens/arme élém.) • Pouvoir/Forme (toute compétence sous influence)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-3">Rune</th>
+                    <th class="py-1.5 pr-3">Type</th>
+                    <th class="py-1.5 pr-3">Associations</th>
+                    <th class="py-1.5 pr-3">Divinités</th>
+                    <th class="py-1.5">Opposée</th>
+                  </tr>
+                </thead>
+                <tbody id="rune-summary-tbody" class="divide-y divide-[var(--border)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
       <!-- GRIMOIRE RAPIDE VISIBLE DES L'ACCUEIL -->
       <section class="rq-card p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -630,8 +683,29 @@
       'Harmonie': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
       'Désordre': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l7 5-7 5M19 7l-7 5 7 5"/></svg>',
       'Homme': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><line x1="12" y1="9" x2="12" y2="16"/><line x1="7" y1="12" x2="17" y2="12"/><path d="M12 16l-4 5M12 16l4 5"/></svg>',
-      'Bête': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19L12 5l6 14M8 14h8"/></svg>'
+      'Bête': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19L12 5l6 14M8 14h8"/></svg>',
+      'Chaos': '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="5"/><path d="M9 10L6 4M15 10l3-6"/></svg>'
     };
+
+    const RUNE_REFERENCE = [
+      { name: 'Ténèbres', type: 'Élément', assoc: 'Ténèbres, compétences de Discrétion, Écoute, secrets, froid, faim, armes contondantes, insectes.', deities: '—', opp: '—' },
+      { name: 'Eau', type: 'Élément', assoc: 'Eau, compétences d\'Agilité, goût, sang, changeant, filets et fouets, poisson.', deities: '—', opp: '—' },
+      { name: 'Terre', type: 'Élément', assoc: 'Terre, compétences de Communication, Recherche, matériel, pragmatisme, sensuel, haches, reptiles.', deities: 'Ernalda', opp: '—' },
+      { name: 'Feu/Ciel', type: 'Élément', assoc: 'Feu, ciel, soleil, compétences de Perception, Observation, pureté, chasteté, idéalisme, lances et arcs, oiseaux.', deities: '—', opp: '—' },
+      { name: 'Air', type: 'Élément', assoc: 'Air, tempête, compétences de Manipulation, odorat, violence, fierté, imprévisibilité, épées, mammifères.', deities: 'Orlanth', opp: '—' },
+      { name: 'Lune', type: 'Élément', assoc: 'Lune, affranchissement spirituel, compétences de Magie, équilibre, temps, armes courbes.', deities: 'Sept Mères', opp: '—' },
+      { name: 'Harmonie', type: 'Pouvoir', assoc: 'Harmonie, compromis, générosité, paix, compassion, communauté.', deities: 'Ernalda, Issaries', opp: 'Désordre' },
+      { name: 'Désordre', type: 'Pouvoir', assoc: 'Désordre, égocentrisme, cupidité, conflit, manque de réflexion, soi.', deities: '—', opp: 'Harmonie' },
+      { name: 'Stase', type: 'Pouvoir', assoc: 'Stase, immuabilité, résolution, détermination, obstination, inertie.', deities: '—', opp: 'Mouvement' },
+      { name: 'Mouvement', type: 'Pouvoir', assoc: 'Mouvement, changement, impulsivité, rébellion, insouciance, énergie.', deities: 'Orlanth, Issaries', opp: 'Stase' },
+      { name: 'Vérité', type: 'Pouvoir', assoc: 'Vérité, connaissance, objectivité, textes écrits.', deities: 'Lhankor Mhy', opp: 'Illusion' },
+      { name: 'Illusion', type: 'Pouvoir', assoc: 'Illusion, imagination, subjectivité, poésie, art.', deities: '—', opp: 'Vérité' },
+      { name: 'Fertilité', type: 'Pouvoir', assoc: 'Fertilité, vie, sexualité, naissance, don, plaisir.', deities: 'Ernalda', opp: 'Mort' },
+      { name: 'Mort', type: 'Pouvoir', assoc: 'Mort, séparation, ascétisme, fins, déni, impitoyabilité.', deities: '—', opp: 'Fertilité' },
+      { name: 'Homme', type: 'Forme', assoc: 'Humanité, civilisation, colonisation, sociabilité, éthique.', deities: 'Daka Fal', opp: 'Bête' },
+      { name: 'Bête', type: 'Forme', assoc: 'Formes animales, sauvagerie, primitif, brute, instinct.', deities: '—', opp: 'Homme' },
+      { name: 'Chaos', type: 'Forme', assoc: 'Chaos, mal, annihilation, perversion des autres runes.', deities: '—', opp: '—' }
+    ];
 
     function statMod(val) { return val <= 4 ? -10 : val <= 8 ? -5 : val <= 12 ? 0 : val <= 16 ? 5 : val <= 20 ? 10 : 10 + Math.ceil((val - 20) / 4) * 5; }
     function minorMod(val) { return val <= 4 ? -5 : val <= 12 ? 0 : val <= 16 ? 5 : val <= 20 ? 10 : 10 + Math.ceil((val - 20) / 4) * 5; }
@@ -1466,6 +1540,101 @@
               </button>
             </div>` : ''}
         </div>`;
+      renderRuneInspiration(ch);
+      renderRuneSummaryTable();
+    }
+
+    let activeRuneInsp = null;
+    function getCharRuneList(ch) {
+      const list = [];
+      (ch.elementalRunes || []).forEach(r => { if (r.value > 0) list.push({ name: r.name, value: r.value, cat: 'Élément' }); });
+      (ch.powerRunes || []).forEach(p => {
+        list.push({ name: p.a, value: p.valA, cat: (p.a === 'Homme' || p.b === 'Bête') ? 'Forme' : 'Pouvoir' });
+        list.push({ name: p.b, value: p.valB, cat: (p.a === 'Homme' || p.b === 'Bête') ? 'Forme' : 'Pouvoir' });
+      });
+      return list;
+    }
+    function renderRuneInspiration(ch) {
+      const sel = document.getElementById('rune-insp-select');
+      if (!sel) return;
+      const runes = getCharRuneList(ch);
+      const prev = sel.value;
+      sel.innerHTML = runes.map(r => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.name)} (${r.value}% — ${r.cat})</option>`).join('');
+      if (prev && runes.some(r => r.name === prev)) sel.value = prev;
+      updateRuneInspSelection();
+      renderRuneInspBadge();
+    }
+    function updateRuneInspSelection() {
+      const sel = document.getElementById('rune-insp-select');
+      const hint = document.getElementById('rune-insp-hint');
+      if (!sel || !hint) return;
+      const ref = RUNE_REFERENCE.find(r => r.name.toLowerCase() === sel.value.toLowerCase());
+      if (!ref) { hint.textContent = ''; return; }
+      const scope = ref.type === 'Élément'
+        ? 'Améliore une compétence associée (hors combat, sens ou arme élémentaire).'
+        : 'Peut accroître le score de toute compétence sous son influence.';
+      hint.innerHTML = `<strong>${escapeHtml(ref.name)} (${escapeHtml(ref.type)}) :</strong> ${escapeHtml(ref.assoc)} <span class="opacity-80">(${scope})</span>`;
+    }
+    function renderRuneInspBadge() {
+      const badge = document.getElementById('rune-insp-badge');
+      if (!badge) return;
+      if (!activeRuneInsp) {
+        badge.classList.add('hidden');
+        badge.innerHTML = '';
+        return;
+      }
+      badge.classList.remove('hidden');
+      const targetStr = activeRuneInsp.target ? ` sur ${escapeHtml(activeRuneInsp.target)}` : '';
+      badge.innerHTML = `<span style="color:${activeRuneInsp.color}">✨ Inspiration ${escapeHtml(activeRuneInsp.rune)} : +${activeRuneInsp.bonus}%${targetStr}</span><button onclick="clearRuneInspiration()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer font-bold" title="Effacer">×</button>`;
+    }
+    function clearRuneInspiration() {
+      activeRuneInsp = null;
+      renderRuneInspBadge();
+    }
+    function rollRuneInspiration() {
+      const ch = getChar();
+      const sel = document.getElementById('rune-insp-select');
+      const targetInput = document.getElementById('rune-insp-target');
+      if (!sel || !sel.value) return;
+      const rune = getCharRuneList(ch).find(r => r.name === sel.value);
+      if (!rune) return;
+      const roll = Math.floor(Math.random() * 100) + 1;
+      const res = evaluateD100(roll, rune.value);
+      const bonus = res.tier === 'crit' ? 50 : res.tier === 'special' ? 30 : res.tier === 'success' ? 20 : 0;
+      const targetLabel = (targetInput && targetInput.value.trim()) ? targetInput.value.trim() : '';
+      const bonusText = bonus > 0 ? `${res.label} → +${bonus}%${targetLabel ? ' (' + targetLabel + ')' : ''}` : `${res.label} → +0%`;
+      addDiceLog({
+        title: `Inspiration : ${rune.name}`,
+        detail: `${roll} / ${rune.value}%`,
+        resultText: bonusText,
+        color: res.color,
+        bigNum: roll
+      });
+      if (bonus > 0) {
+        activeRuneInsp = { rune: rune.name, bonus, target: targetLabel, color: res.color };
+      } else {
+        activeRuneInsp = null;
+      }
+      renderRuneInspBadge();
+    }
+    function renderRuneSummaryTable() {
+      const tbody = document.getElementById('rune-summary-tbody');
+      if (!tbody) return;
+      const q = ((document.getElementById('rune-ref-search') && document.getElementById('rune-ref-search').value) || '').trim().toLowerCase();
+      const rows = RUNE_REFERENCE.filter(r => !q || r.name.toLowerCase().includes(q) || r.type.toLowerCase().includes(q) || r.assoc.toLowerCase().includes(q) || r.deities.toLowerCase().includes(q) || r.opp.toLowerCase().includes(q));
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-[var(--card)]">
+          <td class="py-1.5 pr-3 font-semibold whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">${(RUNE_SVGS[r.name] || '').replace('w-6 h-6', 'w-3.5 h-3.5').replace('w-5 h-5', 'w-3.5 h-3.5')}</span>
+              ${escapeHtml(r.name)}
+            </span>
+          </td>
+          <td class="py-1.5 pr-3 whitespace-nowrap text-[var(--muted-foreground)]">${escapeHtml(r.type)}</td>
+          <td class="py-1.5 pr-3">${escapeHtml(r.assoc)}</td>
+          <td class="py-1.5 pr-3 whitespace-nowrap">${escapeHtml(r.deities)}</td>
+          <td class="py-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${escapeHtml(r.opp)}</td>
+        </tr>`).join('');
     }
     function updateElementalRune(i, v) { getChar().elementalRunes[i].value = Math.max(0, Math.min(100, Number(v) || 0)); renderRunes(getChar()); saveState(); }
     function updatePowerRune(i, v) { const p = getChar().powerRunes[i]; p.valA = Number(v); p.valB = 100 - p.valA; renderRunes(getChar()); saveState(); }
