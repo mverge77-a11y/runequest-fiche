@@ -298,9 +298,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 space-y-5">
           <div class="rq-card p-4">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 gap-2">
               <h2 class="font-display text-lg font-bold">Runes Élémentaires</h2>
-              <span class="text-xs text-[var(--muted-foreground)]" id="rune-hint">Cliquer pour lancer 1d100</span>
+              <div class="flex items-center gap-2">
+                <a href="#rune-summary-section" class="rq-btn text-xs">📜 Détails & Inspiration</a>
+                <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline" id="rune-hint">Cliquer pour lancer 1d100</span>
+              </div>
             </div>
             <div id="elemental-runes-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           </div>
@@ -362,7 +365,7 @@
       </div>
 
       <!-- INSPIRATION PAR UNE RUNE & RÉSUMÉ DES RUNES -->
-      <section class="rq-card p-4 space-y-4">
+      <section id="rune-summary-section" class="rq-card p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-lg font-bold">Inspiration par une Rune</h2>
@@ -386,10 +389,10 @@
         </div>
         <div id="rune-insp-hint" class="text-xs text-[var(--muted-foreground)] p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]"></div>
 
-        <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+        <details open class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
           <summary class="px-3.5 py-2.5 text-sm font-semibold cursor-pointer flex items-center justify-between hover:opacity-90">
             <span>📜 Résumé des Runes (Tableau de référence)</span>
-            <span class="text-xs text-[var(--muted-foreground)] font-normal">17 Runes • Cliquer pour afficher</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-normal">17 Runes • Cliquer pour réduire/afficher</span>
           </summary>
           <div class="p-3 border-t border-[var(--border)] space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -933,9 +936,9 @@
             body: '• 60 bêtes volées ; gardiens attaqués (Bera, Danacas fils d\'Eirghest : 2 morts sur 3). Piste vers les pâturages et les Ismelder (chiens gris, crête feu-stellaire). Cadavre gorge tranchée, homme aux yeux rouges en fuite.\n• Enterrement / apaisement d\'esprit échoué : ancienne malédiction, prix du sang à payer (Vishi presque tué par un esprit). Sabotage d\'une course de poneys.\n• Forêt (7 hommes-lézards), menhir & ruines : statue de « femme de pierre », crânes d\'animaux, inscriptions, statuette, monstre à 4 bras, Varanic / Lanic. Combat contre le Chaos (mandragore / Idrima demi-démon). Contrat avec 1 temple + notables et manipulation mentale.'
           },
           {
-            title: 'Chapitre 3 — Partie 3 : Downtime à Vinclair, Patrouille & Premier Conseil du Clan',
-            subtitle: 'Clearwine → Santorling → Hall du Conseil • Réputation 34 % • Dévotion Ernalda 90 %',
-            body: '• Reconnaissance du clan Colymar → Réputation 34 % ! (Crâne d\'animaux + statuette Dame de pierre / cadeau Idrima à Ionara/Ninara).\n• Métier (1 an) : Guérisseuse au Temple d\'Ernalda (soins gratuits + danses rituelles). Gains : Chant 74 %, Danse 67 %, Premiers soins 51 %, Combat spirituel 71 %. Dévotion 80 → 90 % (bien placée pour une promotion !).\n• Sort appris : Protection (-25 L, reste 335 L). Cristal 10 PM (total 25 PM). Vishi : tatouage esprit avec Savara.\n• Rumeurs & Lore : Dame de pierre (Idrima) du 1er Âge du Temps, Reine Rouge, Dragon obscurci 1 semaine. Généraux Lunars : Pharandros (Roi de Tarsh, contre-attaque) & Fazzur l\'Instruit vs Argrath & Kallyr Front-Étoilé.\n• Patrouille au Nord-Est (vers Santorling) : à l\'orée de la forêt, cri d\'une jeune femme/enfant poursuivi(e) par 3 soldats Lunars en armure. Yanioth perd 6 PV en tombant en essayant de sauter à cheval.\n• Lopis / Petit garçon de 7 ans : problème de clan, maudit. Sa sœur est à Vinclair ; clan Ismelder, son frère est parti dans l\'autre clan.\n• Piste / Infos : Capitale de Pharandros ; « Parle au mort → viennent du bout du monde ».\n• On ramène le petit à Vinclair.\n• PNJ rencontrés : Harrack le berserk (très fort), Zora (femme du chef).\n• Premier Conseil du Clan dans le Hall (pour la 1ère fois) en présence de la Reine Leïka Lance-Noire.\n• 3 notables / personnages : Baranthos (50 ans, chauve, bedonnant) et sa femme Zora ; Areva Shan — Bonne Voie (prêtresse d\'Issaries, cheffe d\'une auberge) ; Lagbar le Trompeur ; Wims Drestoro.\n• Détail : Sirop de bouleau.'
+            title: 'Chapitre 3 — Partie 3 : Downtime à Vinclair, Patrouille, Conseil & Cloche Renommée',
+            subtitle: 'Clearwine → Santorling → Hall du Conseil → Seramissa • Réputation 34 % • Dévotion Ernalda 90 %',
+            body: '• Reconnaissance du clan Colymar → Réputation 34 % ! (Crâne d\'animaux + statuette Dame de pierre / cadeau Idrima à Ionara/Ninara).\n• Métier (1 an) : Guérisseuse au Temple d\'Ernalda (soins gratuits + danses rituelles). Gains : Chant 74 %, Danse 67 %, Premiers soins 51 %, Combat spirituel 71 %. Dévotion 80 → 90 % (bien placée pour une promotion !).\n• Sort appris : Protection (-25 L, reste 335 L). Cristal 10 PM (total 25 PM). Vishi : tatouage esprit avec Savara.\n• Rumeurs & Lore : Dame de pierre (Idrima) du 1er Âge du Temps, Reine Rouge, Dragon obscurci 1 semaine. Généraux Lunars : Pharandros (Roi de Tarsh, contre-attaque) & Fazzur l\'Instruit vs Argrath & Kallyr Front-Étoilé.\n• Patrouille au Nord-Est (vers Santorling) : à l\'orée de la forêt, cri d\'une jeune femme/enfant poursuivi(e) par 3 soldats Lunars en armure. Yanioth perd 6 PV en tombant en essayant de sauter à cheval.\n• Lopis / Minal fils d\'Orlerrath (petit garçon de 7 ans) : problème de clan, maudit. Sa sœur est à Vinclair ; clan Ismelder, son frère est parti dans l\'autre clan.\n• Piste / Infos : Capitale de Pharandros ; « Parle au mort → viennent du bout du monde ». On ramène le petit à Vinclair.\n• PNJ rencontrés : Harrack le berserk (très fort), Zora (femme du chef).\n• Premier Conseil du Clan dans le Hall (pour la 1ère fois) en présence de la Reine Leïka Lance-Noire.\n• Notables / personnages : Baranthos (50 ans, chauve, bedonnant) et sa femme Zora ; Areva Shan — Bonne Voie (prêtresse d\'Issaries, cheffe d\'une auberge) ; Lagbar le Trompeur ; Wims Drestoro. Détail : Sirop de bouleau.\n• Vinclair : Raisin d\'Ernalda (don 1040 L). Commande d\'une nouvelle armure et d\'une monture. Sillar.\n• Enquête sur Minal fils d\'Orlerrath : cela fait 1 semaine que le village a subi des dégâts ; les parents ont le regard vide, ont arrêté de travailler d\'un coup puis ont été chassés du village.\n• Départ avec Ionara vers Cloche Renommée : en chemin, aperçu 1 cavalier et 3 personnes à pied (Runes du clan), frontière du clan Namoldi. Rencontre d\'1 cavalière très jeune et 3 enfants → Seramissa (village proche de Cloche Renommée).\n• Erina nous emmène à la ferme / forteresse : les adultes sont fous, comportement bizarre entre folie et apathie. On trouve 1 adulte non affecté (Umakt). 2 filles de 12 ans jumelles mènent le groupe car les adultes sont atteints ; 1 rouge (guerrière pour les nobles).\n• Les Lunars sont restés dans le village : les adultes ont eu peur puis ont été altérés. Rappel : 16 ans = cérémonie de passage à l\'âge adulte.'
           }
         ],
         notes: `Notes libres de Yanioth.`
@@ -979,7 +982,7 @@
         const chap3 = y.chapters.find(ch => ch.title && ch.title.startsWith('Chapitre 3'));
         const presetY = PRESETS.find(p => p.id === 'yanioth');
         const presetChap3 = presetY && presetY.chapters.find(ch => ch.title && ch.title.startsWith('Chapitre 3'));
-        if (chap3 && presetChap3 && (!chap3.body || !chap3.body.includes('Sirop de bouleau'))) {
+        if (chap3 && presetChap3 && (!chap3.body || !chap3.body.includes('Cloche Renommée'))) {
           chap3.title = presetChap3.title;
           chap3.subtitle = presetChap3.subtitle;
           chap3.body = presetChap3.body;
